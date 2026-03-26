@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GamerStart</title>
+    <link rel="icon" type="image/png" href="/gamerstart-icon.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div class="panel">
+      <div class="drag-area" id="drag-area">
+        <header class="bar">
+          <div class="brand brand-full">
+            <div class="logo-wrap">
+              <img
+                class="logo logo-full"
+                src="/gamerstart-logo.png"
+                height="72"
+                alt="GamerStart"
+              />
+            </div>
+          </div>
+        </header>
+
+        <nav class="tabs" role="tablist" aria-label="Panels">
+          <button type="button" class="tab tab-active" data-tab="stats" role="tab" aria-selected="true">
+            Stats
+          </button>
+          <button type="button" class="tab" data-tab="settings" role="tab" aria-selected="false">
+            Settings
+          </button>
+        </nav>
+
+        <div id="panel-stats" class="tab-panel" data-tab-panel="stats" role="tabpanel">
+          <div class="rows">
+            <div class="row">
+              <span class="k">CPU</span>
+              <span class="v" id="cpu-line">—</span>
+            </div>
+            <div class="row">
+              <span class="k">GPU</span>
+              <span class="v" id="gpu-line">—</span>
+            </div>
+            <div class="row">
+              <span class="k">RAM</span>
+              <span class="v" id="ram-line">—</span>
+            </div>
+            <div class="row">
+              <span class="k">Disk</span>
+              <span class="v" id="disk-line">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-settings" class="tab-panel" data-tab-panel="settings" role="tabpanel" hidden>
+          <div class="settings">
+            <label class="setting">
+              <span class="setting-label">Toggle overlay hotkey</span>
+              <input
+                type="text"
+                id="setting-hotkey"
+                class="setting-input"
+                spellcheck="false"
+                autocomplete="off"
+                value="ctrl+alt+g"
+              />
+            </label>
+            <label class="setting">
+              <span class="setting-label"
+                >Panel opacity <span id="opacity-readout" class="opacity-readout">92%</span></span
+              >
+              <input
+                type="range"
+                id="setting-opacity"
+                class="setting-range"
+                min="0.25"
+                max="1"
+                step="0.05"
+                value="0.92"
+              />
+            </label>
+            <label class="setting setting-inline">
+              <input type="checkbox" id="setting-click-through" />
+              <span>Click-through (clicks pass to desktop)</span>
+            </label>
+            <p class="setting-hint">Hotkey uses the same format as Tauri global shortcuts (e.g. ctrl+alt+g). Empty disables toggle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
